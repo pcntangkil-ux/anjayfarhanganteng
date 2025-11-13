@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran E-Wallet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .payment-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .payment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .payment-icon {
+            width: 50px;
+            height: 50px;
+            margin-right: 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .dana {
+            background-color: #108ee9;
+        }
+        
+        .gopay {
+            background-color: #00aa13;
+        }
+        
+        .ovo {
+            background-color: #4c2a85;
+        }
+        
+        .payment-title {
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+        .payment-number {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .number-display {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #2c3e50;
+        }
+        
+        .copy-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        .copy-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .instructions {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .instructions h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            opacity: 1;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .payment-card {
+                padding: 20px;
+            }
+            
+            .payment-title {
+                font-size: 20px;
+            }
+            
+            .number-display {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pembayaran E-Wallet</h1>
+            <p>Pilih metode pembayaran yang Anda inginkan</p>
+        </header>
+        
+        <div class="payment-card">
+            <div class="payment-header">
+                <div class="payment-icon dana">D</div>
+                <h2 class="payment-title">DANA</h2>
+            </div>
+            <div class="payment-number">
+                <p>Nomor DANA:</p>
+                <div class="number-display">895340155065</div>
+                <button class="copy-btn" data-number="895340155065">Salin Nomor</button>
+            </div>
+            <div class="instructions">
+                <h3>Cara Pembayaran:</h3>
+                <ol>
+                    <li>Buka aplikasi DANA di ponsel Anda</li>
+                    <li>Pilih menu "Kirim" atau "Transfer"</li>
+                    <li>Masukkan nomor di atas</li>
+                    <li>Masukkan jumlah yang ingin ditransfer</li>
+                    <li>Konfirmasi dan selesaikan pembayaran</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="payment-card">
+            <div class="payment-header">
+                <div class="payment-icon gopay">G</div>
+                <h2 class="payment-title">GoPay</h2>
+            </div>
+            <div class="payment-number">
+                <p>Nomor GoPay:</p>
+                <div class="number-display">895340155065</div>
+                <button class="copy-btn" data-number="895340155065">Salin Nomor</button>
+            </div>
+            <div class="instructions">
+                <h3>Cara Pembayaran:</h3>
+                <ol>
+                    <li>Buka aplikasi Gojek di ponsel Anda</li>
+                    <li>Pilih menu "Bayar" atau "GoPay"</li>
+                    <li>Pilih "Transfer"</li>
+                    <li>Masukkan nomor di atas</li>
+                    <li>Masukkan jumlah yang ingin ditransfer</li>
+                    <li>Konfirmasi dan selesaikan pembayaran</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="payment-card">
+            <div class="payment-header">
+                <div class="payment-icon ovo">O</div>
+                <h2 class="payment-title">OVO</h2>
+            </div>
+            <div class="payment-number">
+                <p>Nomor OVO:</p>
+                <div class="number-display">895340155065</div>
+                <button class="copy-btn" data-number="895340155065">Salin Nomor</button>
+            </div>
+            <div class="instructions">
+                <h3>Cara Pembayaran:</h3>
+                <ol>
+                    <li>Buka aplikasi OVO di ponsel Anda</li>
+                    <li>Pilih menu "Transfer"</li>
+                    <li>Pilih "Ke Sesama OVO"</li>
+                    <li>Masukkan nomor di atas</li>
+                    <li>Masukkan jumlah yang ingin ditransfer</li>
+                    <li>Konfirmasi dan selesaikan pembayaran</li>
+                </ol>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Pastikan nomor yang Anda masukkan sudah benar sebelum melakukan pembayaran.</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification">Nomor berhasil disalin!</div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const copyButtons = document.querySelectorAll('.copy-btn');
+            const notification = document.getElementById('notification');
+            
+            copyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const number = this.getAttribute('data-number');
+                    
+                    // Copy to clipboard
+                    navigator.clipboard.writeText(number).then(() => {
+                        // Show notification
+                        notification.classList.add('show');
+                        
+                        // Hide notification after 2 seconds
+                        setTimeout(() => {
+                            notification.classList.remove('show');
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Gagal menyalin teks: ', err);
+                        alert('Gagal menyalin nomor. Silakan salin manual.');
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
